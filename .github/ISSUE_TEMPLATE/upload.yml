@@ -21,5 +21,5 @@ body:
     id: file
     attributes:
       label: Файл
-      description: "Перетащите .zip (до 25 МБ). Мод .jar или сборку .mrpack сначала сожмите в .zip (правая кнопка по файлу)"
+      description: "Перетащите .zip (до 25 МБ; если лаунчер сделал части, то все сразу). Мод .jar или сборку .mrpack сначала сожмите в .zip (правая кнопка по файлу)"
     validations: {required: true}
