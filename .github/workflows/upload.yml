@@ -1,0 +1,20 @@
+name: upload
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  add:
+    if: contains(github.event.issue.body, 'user-attachments/files/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - run: python3 check.py
+        env:
+          GH_TOKEN: ${{ github.token }}
