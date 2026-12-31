@@ -1,0 +1,8 @@
+name: Удалить свой файл
+description: Удалить может только автор
+title: "Удаление"
+body:
+  - type: input
+    id: name
+    attributes: {label: Удалить файл}
+    validations: {required: true}
