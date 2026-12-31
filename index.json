@@ -7,5 +7,14 @@
   "loader": "fabric",
   "author": "fume4288-gif",
   "sha1": "7e3848a6a9e11ed7c51682f41c96954c180c17a4"
+ },
+ {
+  "kind": "mod",
+  "title": "FapCraft",
+  "file": "mod-3.jar",
+  "version": "26.1.2",
+  "loader": "neoforge",
+  "author": "fume4288-gif",
+  "sha1": "9c88bc2a1a8098b9a026e638b08fec14f9e3069a"
  }
 ]
