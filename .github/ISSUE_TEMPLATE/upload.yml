@@ -1,0 +1,18 @@
+name: Загрузить файл
+description: Мод, ресурспак, шейдер или сборка
+title: "Загрузка"
+body:
+  - type: input
+    id: name
+    attributes: {label: Название}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Версия игры, placeholder: "1.21.1"}
+    validations: {required: true}
+  - type: textarea
+    id: file
+    attributes:
+      label: Файл
+      description: "Перетащите .zip (до 25 МБ). Мод .jar и сборку .mrpack переименуйте в .zip"
+    validations: {required: true}
