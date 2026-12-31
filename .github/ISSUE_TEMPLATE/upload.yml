@@ -10,9 +10,16 @@ body:
     id: version
     attributes: {label: Версия игры, placeholder: "1.21.1"}
     validations: {required: true}
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Загрузчик
+      description: Только для модов. «Авто» определит сам.
+      options: [Авто, Fabric, Quilt, NeoForge, Forge]
+      default: 0
   - type: textarea
     id: file
     attributes:
       label: Файл
-      description: "Перетащите .zip (до 25 МБ). Мод .jar и сборку .mrpack переименуйте в .zip"
+      description: "Перетащите .zip (до 25 МБ). Мод .jar или сборку .mrpack сначала сожмите в .zip (правая кнопка по файлу)"
     validations: {required: true}
