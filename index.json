@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "kind": "mod",
+  "title": "Fiu Test",
+  "file": "mod-1.jar",
+  "version": "26.3",
+  "loader": "fabric",
+  "author": "fume4288-gif",
+  "sha1": "7e3848a6a9e11ed7c51682f41c96954c180c17a4"
+ }
+]
