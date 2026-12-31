@@ -1,4 +1,4 @@
-import hashlib, json, os, re, subprocess, urllib.request, zipfile
+import hashlib, io, json, os, re, subprocess, urllib.request, zipfile
 
 issue = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))["issue"]
 num, body = str(issue["number"]), issue["body"].replace("\r", "")
@@ -22,6 +22,11 @@ def check():
     with urllib.request.urlopen(url.group(0)) as r:
         data = r.read((25 << 20) + 1)
     assert len(data) <= 25 << 20, "файл больше 25 МБ"
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        inner = z.infolist()
+        if len(inner) == 1 and inner[0].filename.lower().endswith((".jar", ".mrpack")):
+            assert inner[0].file_size <= 25 << 20, "файл больше 25 МБ"
+            data = z.read(inner[0])
     open(TMP, "wb").write(data)
     with zipfile.ZipFile(TMP) as z:
         names = z.namelist()
@@ -30,7 +35,12 @@ def check():
         loader, ext = "", "zip"
         loaders = {"fabric.mod.json": "fabric", "quilt.mod.json": "quilt", "META-INF/neoforge.mods.toml": "neoforge",
                    "META-INF/mods.toml": "forge", "mcmod.info": "forge"}
-        found = next((v for k, v in loaders.items() if k in names), None)
+        mods = [v for k, v in loaders.items() if k in names]
+        want = field("Загрузчик").lower()
+        if want in loaders.values() and mods:
+            assert want in mods, "мод не для этого загрузчика"
+            mods = [want]
+        found = mods[0] if mods else None
         if found:
             kind, loader, ext = "mod", found, "jar"
         elif "modrinth.index.json" in names:
